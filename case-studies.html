@@ -40,6 +40,15 @@ main{padding:clamp(48px,8vw,92px) 0}.eyebrow{color:var(--green)}h1,h2,h3{font-fa
 [data-theme="dark"] #complaint-agent{--case-accent:#ff9a91}
 [data-theme="dark"] #churchflow{--case-accent:#91d5a5}
 [data-theme="dark"] #farescout{--case-accent:#b9a8ff}
+
+.snapshot-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0 58px}
+.snapshot-card{overflow:hidden;border:1px solid var(--line);background:var(--paper-deep);text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+.snapshot-card:hover{transform:translateY(-3px);border-color:var(--green)}
+.snapshot-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#e3e5dd}
+.snapshot-card span{display:block;padding:11px 13px;color:var(--ink);font:500 11px var(--mono);letter-spacing:.04em}
+.snapshot-heading{margin:0 0 12px;color:var(--muted);font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:720px){.snapshot-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.snapshot-gallery{grid-template-columns:1fr}}
 </style>
 <script>try{const saved=localStorage.getItem("portfolio-theme");const system=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=saved||system}catch(_){}</script>
 </head>
@@ -50,6 +59,17 @@ main{padding:clamp(48px,8vw,92px) 0}.eyebrow{color:var(--green)}h1,h2,h3{font-fa
 <h1>From a real workflow to a <span class="accent">working tool.</span></h1>
 <p class="intro">I combine sector knowledge, product strategy, and technical curiosity. I take projects from problem framing through implementation, deployment, user testing, fixes, and redeployment. I use AI coding tools where useful, and I own the product decisions and delivery.</p>
 <div class="principle"><strong>How I approach delivery:</strong> clarify the user and outcome; map the workflow and constraints; build a usable solution; test it with real people; fix what breaks; and be explicit about what is simulated, connected, or still unproven.</div>
+<div class="snapshot-heading">A look inside the products</div>
+<div class="snapshot-gallery" aria-label="Screenshots of selected applications">
+<a class="snapshot-card" href="https://energy-data-pipeline-demo.vercel.app" target="_blank" rel="noreferrer"><img src="assets/project-shots/energy-pipeline.png" alt="Energy Consumption Pipeline dashboard screenshot" loading="lazy"><span>Energy Consumption Pipeline</span></a>
+<a class="snapshot-card" href="https://smart-grid-monitoring-demo.vercel.app" target="_blank" rel="noreferrer"><img src="assets/project-shots/smart-grid.png" alt="Smart Grid Monitoring dashboard screenshot" loading="lazy"><span>Smart Grid Monitoring</span></a>
+<a class="snapshot-card" href="https://electricity-threat-demo.vercel.app" target="_blank" rel="noreferrer"><img src="assets/project-shots/threat-dashboard.png" alt="Electricity Threat Dashboard screenshot" loading="lazy"><span>Electricity Threat Dashboard</span></a>
+<a class="snapshot-card" href="https://disco-complaint-agent-demo.vercel.app" target="_blank" rel="noreferrer"><img src="assets/project-shots/complaint-agent.png" alt="DisCo Complaint Agent dashboard screenshot" loading="lazy"><span>DisCo Complaint Agent</span></a>
+<a class="snapshot-card" href="https://mysnagly.vercel.app" target="_blank" rel="noreferrer"><img src="assets/project-shots/snagly.png" alt="Snagly career assistant screenshot" loading="lazy"><span>Snagly</span></a>
+<a class="snapshot-card" href="https://the-clyqa-mvp.vercel.app" target="_blank" rel="noreferrer"><img src="assets/project-shots/clyqa.png" alt="Clyqa creator marketing platform screenshot" loading="lazy"><span>Clyqa</span></a>
+<a class="snapshot-card" href="https://equantbot.vercel.app" target="_blank" rel="noreferrer"><img src="assets/project-shots/quantbot.png" alt="QuantBot market analysis app screenshot" loading="lazy"><span>QuantBot</span></a>
+</div>
+
 
 <section class="case" id="energy-pipeline">
 <div class="case-meta"><div><div class="kicker mono">01 · Energy data engineering</div><h2>Energy Consumption Pipeline</h2></div><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">PostgreSQL</span><span class="tag">Power BI</span></div></div>
