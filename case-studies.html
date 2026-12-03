@@ -49,8 +49,21 @@ main{padding:clamp(48px,8vw,92px) 0}.eyebrow{color:var(--green)}h1,h2,h3{font-fa
 <div class="links"><a href="https://energy-data-pipeline-demo.vercel.app" target="_blank" rel="noreferrer">Try interactive demo </a><a href="https://github.com/Kokomma/energy-consumption-pipeline" target="_blank" rel="noreferrer">Source code </a></div>
 </section>
 
+<section class="case" id="snagly">
+<div class="case-meta"><div><div class="kicker mono">02 · Customer feedback to code change</div><h2>Snagly: job-source debugging</h2></div><div class="tags"><span class="tag">Source integration</span><span class="tag">Code review</span><span class="tag">User feedback</span><span class="tag">Deployment</span></div></div>
+<p class="summary">A real user report exposed a gap between Snagly's default job sources and the additional job boards users wanted to follow.</p>
+<div class="case-grid">
+<div class="panel"><h3>What users needed</h3><p>One user added a job board but new listings from it did not appear. Another wanted to remove a job board they no longer wanted in their source list.</p></div>
+<div class="panel"><h3>Root cause and fix</h3><p>I reviewed the search flow and found it only queried the default sources. I changed the source handling so user-added boards are included, then added a way to remove unwanted boards.</p></div>
+<div class="panel"><h3>What this demonstrates</h3><p>Tracing a user-facing symptom to the source-selection logic, correcting the integration path, adding a related control based on feedback, and redeploying the application.</p></div>
+<div class="panel"><h3>Use and evidence</h3><p>Two people are using Snagly. The feature requests came from actual use, and I continue to respond to reported issues with code changes and redeployments.</p></div>
+</div>
+<div class="evidence"><strong>My role:</strong> I reviewed the code, identified that the search logic was fixed to default sources, changed it to use the configured sources, added job-board removal, and released the updates.</div>
+<div class="links"><a href="https://mysnagly.vercel.app" target="_blank" rel="noreferrer">Open Snagly ↗</a><a href="https://github.com/Kokomma/Snagly" target="_blank" rel="noreferrer">Repository ↗</a></div>
+</section>
+
 <section class="case" id="complaint-agent">
-<div class="case-meta"><div><div class="kicker mono">02 · Applied AI for utility service</div><h2>DisCo Complaint Agent</h2></div><div class="tags"><span class="tag">FastAPI</span><span class="tag">Gemini</span><span class="tag">Twilio</span><span class="tag">Supabase</span></div></div>
+<div class="case-meta"><div><div class="kicker mono">03 · Applied AI for utility service</div><h2>DisCo Complaint Agent</h2></div><div class="tags"><span class="tag">FastAPI</span><span class="tag">Gemini</span><span class="tag">Twilio</span><span class="tag">Supabase</span></div></div>
 <p class="summary">A complaint-triage demonstration that uses Nigerian English and Pidgin examples to make an overloaded utility service workflow more structured.</p>
 <div class="case-grid">
 <div class="panel"><h3>Need</h3><p>Service teams need to distinguish urgent outages and safety reports from routine billing or connection questions, while customers need a clear acknowledgement and reference number.</p></div>
@@ -63,7 +76,7 @@ main{padding:clamp(48px,8vw,92px) 0}.eyebrow{color:var(--green)}h1,h2,h3{font-fa
 </section>
 
 <section class="case" id="churchflow">
-<div class="case-meta"><div><div class="kicker mono">03 · Offline-first product delivery</div><h2>ChurchFlow AI</h2></div><div class="tags"><span class="tag">Progressive web app</span><span class="tag">Local network</span><span class="tag">IndexedDB</span><span class="tag">Privacy</span></div></div>
+<div class="case-meta"><div><div class="kicker mono">04 · Offline-first product delivery</div><h2>ChurchFlow AI</h2></div><div class="tags"><span class="tag">Progressive web app</span><span class="tag">Local network</span><span class="tag">IndexedDB</span><span class="tag">Privacy</span></div></div>
 <p class="summary">A church presentation tool designed for a phone-to-laptop-to-TV setup where internet access may be unreliable during a service.</p>
 <div class="case-grid">
 <div class="panel"><h3>Need</h3><p>Operators need to find scripture and hymns, prepare notes, and control what appears on a shared screen, including when a service needs to continue without internet.</p></div>
@@ -76,7 +89,7 @@ main{padding:clamp(48px,8vw,92px) 0}.eyebrow{color:var(--green)}h1,h2,h3{font-fa
 </section>
 
 <section class="case" id="farescout">
-<div class="case-meta"><div><div class="kicker mono">04 · API integration and data boundaries</div><h2>FareScout</h2></div><div class="tags"><span class="tag">Serverless API</span><span class="tag">Third-party data</span><span class="tag">Vercel</span><span class="tag">Input validation</span></div></div>
+<div class="case-meta"><div><div class="kicker mono">05 · API integration and data boundaries</div><h2>FareScout</h2></div><div class="tags"><span class="tag">Serverless API</span><span class="tag">Third-party data</span><span class="tag">Vercel</span><span class="tag">Input validation</span></div></div>
 <p class="summary">A flight-search tool that helps people compare itineraries and estimate trip costs while making gaps in the provider data visible.</p>
 <div class="case-grid">
 <div class="panel"><h3>Need</h3><p>A headline airfare may not reflect connections, baggage costs, or airport transfers. Search providers also do not return complete fare rules for every itinerary.</p></div>
