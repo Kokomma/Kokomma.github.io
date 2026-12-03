@@ -54,11 +54,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add assets/project-shots/*.png assets/apple-touch-icon.png assets/app-icon-192.png assets/app-icon-512.png
           if git diff --cached --quiet; then
             echo "No screenshot changes"
           else
-            git commit -m "Add live project demo screenshots"
+            git commit -m "Add live project demo screenshots and app icons"
+            git pull --rebase origin main
             git push
           fi
