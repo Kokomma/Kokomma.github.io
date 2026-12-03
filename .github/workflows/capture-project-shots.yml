@@ -39,7 +39,15 @@ jobs:
               await page.screenshot({ path: `assets/project-shots/${name}`, fullPage: true });
               await page.close();
             }
-            await browser.close();
+            const fs = require('fs');
+          const logo = fs.readFileSync('assets/monogram.svg', 'utf8');
+          const iconPage = await browser.newPage();
+          for (const [size, name] of [[180, 'apple-touch-icon.png'], [192, 'app-icon-192.png'], [512, 'app-icon-512.png']]) {
+            await iconPage.setViewportSize({ width: size, height: size });
+            await iconPage.setContent('<style>html,body{margin:0;width:100%;height:100%;overflow:hidden}svg{display:block;width:100%;height:100%}</style>' + logo);
+            await iconPage.locator('svg').screenshot({ path: 'assets/' + name });
+          }
+          await browser.close();
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
       - name: Commit screenshots to main
@@ -47,7 +55,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull --rebase origin main
-          git add assets/project-shots/*.png
+          git add assets/project-shots/*.png assets/apple-touch-icon.png assets/app-icon-192.png assets/app-icon-512.png
           if git diff --cached --quiet; then
             echo "No screenshot changes"
           else
