@@ -252,6 +252,47 @@
     .project--grid { --project-accent: #6bd7c4; --project-font: "Barlow Condensed", sans-serif; }
     .project--security { --project-accent: #ff9a91; --project-font: "IBM Plex Mono", monospace; }
     .project--ai { --project-accent: #b9a8ff; --project-font: "Manrope", sans-serif; }
+
+    .venture { background: var(--paper-deep); }
+    .venture-shot { display:block; width:100%; aspect-ratio:16/9; overflow:hidden; margin:0 0 18px; border:1px solid var(--line); border-radius:5px; background:var(--paper); }
+    .venture-shot img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .35s ease; }
+    .venture:hover .venture-shot img { transform:scale(1.025); }
+    .venture h3 { margin-top:0; }
+    [data-theme="dark"] .venture { background:#222b26; border-color:#45554b; }
+    [data-theme="dark"] .venture a { color:#d5d9a4; }
+
+    .method { padding:clamp(42px, 7vw, 92px) 0; }
+    .method-card { position:relative; overflow:hidden; padding:clamp(22px, 5vw, 44px); border:1px solid #41604f; border-radius:15px; background:#19372c; color:#f2f4ed; }
+    .method-top { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-bottom:18px; border-bottom:1px solid #395446; }
+    .method-label,.method-status { color:#c6d4c8; font:500 11px var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    .method-status { display:flex; align-items:center; gap:9px; color:#f2f4ed; letter-spacing:.06em; }
+    .method-dot { width:10px; height:10px; border-radius:50%; background:#89d4aa; box-shadow:0 0 0 5px #89d4aa26; animation:method-pulse 2.2s ease-in-out infinite; }
+    .method-list { position:relative; display:grid; margin-top:14px; }
+    .method-list::before { content:""; position:absolute; left:25px; top:34px; bottom:34px; width:1px; background:#456957; }
+    .method-list::after { content:""; position:absolute; left:24px; top:34px; width:3px; height:35px; border-radius:5px; background:#9fe0b8; box-shadow:0 0 12px #9fe0b8; animation:method-trace 4.8s ease-in-out infinite alternate; }
+    .method-step { position:relative; display:grid; grid-template-columns:52px minmax(0,1fr) 10px; align-items:center; gap:18px; min-height:88px; padding:12px 0; }
+    .method-number { position:relative; z-index:1; display:grid; place-items:center; width:52px; height:52px; border:1px solid #466956; border-radius:11px; background:#244b3b; color:#b6e4c7; font:600 13px var(--mono); }
+    .method-step h3 { margin:0 0 4px; color:#f7f6ef; font:600 clamp(17px,2vw,21px) var(--display); letter-spacing:-.02em; }
+    .method-step p { margin:0; color:#c5d2c7; font-size:14px; }
+    .method-step:last-child { padding-bottom:0; }
+    .method-signal { width:8px; height:8px; border-radius:50%; background:#9fe0b8; opacity:.75; }
+    .method-sticker { display:inline-flex; margin:17px 0 0 auto; padding:11px 16px; border-radius:4px; background:#d5e99d; color:#203a2c; font:500 10px var(--mono); letter-spacing:.08em; text-transform:uppercase; animation:sticker-float 4.5s ease-in-out infinite; }
+    @keyframes method-pulse { 0%,100% { box-shadow:0 0 0 4px #89d4aa24; } 50% { box-shadow:0 0 0 8px #89d4aa12; } }
+    @keyframes method-trace { from { top:34px; opacity:.55; } to { top:calc(100% - 68px); opacity:1; } }
+    @keyframes sticker-float { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-4px) rotate(0deg); } }
+    @media (max-width:850px) { .method-step { min-height:82px; } }
+    @media (max-width:620px) {
+      .method-card { padding:20px 17px; border-radius:11px; }
+      .method-top { align-items:flex-start; flex-direction:column; gap:9px; }
+      .method-step { grid-template-columns:42px minmax(0,1fr) 8px; gap:12px; min-height:78px; }
+      .method-number { width:42px; height:42px; border-radius:9px; }
+      .method-list::before { left:20px; }
+      .method-list::after { left:19px; }
+      .method-step p { font-size:12px; }
+      .method-sticker { margin-top:14px; max-width:100%; text-align:center; }
+      .venture { min-height:unset; padding:19px; }
+    }
+    @media (prefers-reduced-motion:reduce) { .method-dot,.method-list::after,.method-sticker,.venture-shot img { animation:none !important; transition:none !important; } }
 </style>
   <script>
     try {
@@ -372,16 +413,34 @@
       </div>
     </section>
 
-    <section id="ventures">
+    
+    <section class="method" aria-label="How I work">
+      <div class="wrap">
+        <div class="method-card reveal">
+          <div class="method-top">
+            <div class="method-label">How I work</div>
+            <div class="method-status"><span class="method-dot" aria-hidden="true"></span>Connected thinking</div>
+          </div>
+          <div class="method-list">
+            <article class="method-step"><span class="method-number">01</span><div><h3>Understand the system</h3><p>Policy, people, and operating context</p></div><span class="method-signal" aria-hidden="true"></span></article>
+            <article class="method-step"><span class="method-number">02</span><div><h3>Make the data useful</h3><p>Models, pipelines, and clear signals</p></div><span class="method-signal" aria-hidden="true"></span></article>
+            <article class="method-step"><span class="method-number">03</span><div><h3>Build for real users</h3><p>Software that solves a specific problem</p></div><span class="method-signal" aria-hidden="true"></span></article>
+          </div>
+          <div class="method-sticker">Sector knowledge × engineering</div>
+        </div>
+      </div>
+    </section>
+
+<section id="ventures">
       <div class="wrap">
         <div class="section-head reveal">
           <div><div class="section-kicker mono">Products in progress</div><h2>Ideas turned into tools</h2></div>
           <p class="section-intro">These products let me explore applied AI, user workflows, and the work of taking a product from idea to deployment.</p>
         </div>
         <div class="venture-grid">
-          <article class="venture reveal"><div class="venture-index mono">01 / Career technology</div><h3>Snagly</h3><p>A career assistant for finding relevant roles and preparing tailored applications, with a focus on making the job search more organised.</p><a href="https://mysnagly.vercel.app" target="_blank" rel="noreferrer">Open latest deployment <span></span></a></article>
-          <article class="venture reveal"><div class="venture-index mono">02 / Creator economy</div><h3>Clyqa</h3><p>A creator marketing platform connecting African brands and creators through campaign workflows and performance data.</p><a href="https://the-clyqa-mvp.vercel.app" target="_blank" rel="noreferrer">Open latest deployment <span></span></a></article>
-          <article class="venture reveal"><div class="venture-index mono">03 / Financial technology</div><h3>Quantbot</h3><p>A market research and portfolio analysis app exploring how data tools can support clearer investment decisions.</p><a href="https://quantbot-gold.vercel.app" target="_blank" rel="noreferrer">Open latest deployment <span></span></a></article>
+          <article class="venture reveal"><div class="venture-index mono">01 / Career technology</div><figure class="venture-shot"><img src="assets/project-shots/snagly.png" alt="Screenshot of the Snagly career assistant" loading="lazy"></figure><h3>Snagly</h3><p>A career assistant for finding relevant roles and preparing tailored applications, with a focus on making the job search more organised.</p><a href="https://mysnagly.vercel.app" target="_blank" rel="noreferrer">Open latest deployment <span></span></a></article>
+          <article class="venture reveal"><div class="venture-index mono">02 / Creator economy</div><figure class="venture-shot"><img src="assets/project-shots/clyqa.png" alt="Screenshot of the Clyqa creator marketing platform" loading="lazy"></figure><h3>Clyqa</h3><p>A creator marketing platform connecting African brands and creators through campaign workflows and performance data.</p><a href="https://the-clyqa-mvp.vercel.app" target="_blank" rel="noreferrer">Open latest deployment <span></span></a></article>
+          <article class="venture reveal"><div class="venture-index mono">03 / Financial technology</div><figure class="venture-shot"><img src="assets/project-shots/quantbot.png" alt="Screenshot of the Quantbot market analysis app" loading="lazy"></figure><h3>Quantbot</h3><p>A market research and portfolio analysis app exploring how data tools can support clearer investment decisions.</p><a href="https://quantbot-gold.vercel.app" target="_blank" rel="noreferrer">Open latest deployment <span></span></a></article>
         </div>
       </div>
     </section>
