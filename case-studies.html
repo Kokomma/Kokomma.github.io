@@ -11,7 +11,7 @@
 <link rel="manifest" href="assets/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--paper:#f5f3ed;--paper-deep:#e9e7dc;--ink:#27332e;--ink-soft:#45544d;--muted:#68756d;--line:#d7d8ce;--green:#356651;--green-dark:#244b3b;--lime:#d5d9a4;--white:#fff;--mono:"DM Mono",Consolas,monospace;--sans:"DM Sans",Arial,sans-serif;--display:"Space Grotesk","DM Sans",sans-serif}
 [data-theme="dark"]{color-scheme:dark;--paper:#19211e;--paper-deep:#222b26;--ink:#f2f0e7;--ink-soft:#d2d2c7;--muted:#a0aa9f;--line:#39443a;--green:#91b19a;--green-dark:#3c5b46;--lime:#d2d6a1;--white:#faf8f0}
@@ -25,6 +25,21 @@ main{padding:clamp(48px,8vw,92px) 0}.eyebrow{color:var(--green)}h1,h2,h3{font-fa
 [data-theme="dark"] .additional p,[data-theme="dark"] .additional li{color:#d6dfd5}
 [data-theme="dark"] .additional li strong{color:#f2f0e7}
 [data-theme="dark"] .additional-links a{color:#d5d9a4;border-color:#859183}
+
+#energy-pipeline,#snagly,#complaint-agent,#churchflow,#farescout{--case-accent:#176b54;--case-font:var(--display);border-top:2px solid var(--case-accent)}
+#energy-pipeline{--case-accent:#8c5a08;--case-font:"Fraunces",Georgia,serif}
+#snagly{--case-accent:#155e72;--case-font:"Barlow Condensed",sans-serif}
+#complaint-agent{--case-accent:#8e3737;--case-font:"Manrope",sans-serif}
+#churchflow{--case-accent:#176b54;--case-font:"Space Grotesk",sans-serif}
+#farescout{--case-accent:#594a91;--case-font:"IBM Plex Mono",monospace}
+.case .kicker{color:var(--case-accent)}
+.case h2{font-family:var(--case-font)}
+.case .panel{border-left:2px solid color-mix(in srgb,var(--case-accent) 65%,var(--line))}
+[data-theme="dark"] #energy-pipeline{--case-accent:#efc270}
+[data-theme="dark"] #snagly{--case-accent:#70cbe0}
+[data-theme="dark"] #complaint-agent{--case-accent:#ff9a91}
+[data-theme="dark"] #churchflow{--case-accent:#91d5a5}
+[data-theme="dark"] #farescout{--case-accent:#b9a8ff}
 </style>
 <script>try{const saved=localStorage.getItem("portfolio-theme");const system=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=saved||system}catch(_){}</script>
 </head>
