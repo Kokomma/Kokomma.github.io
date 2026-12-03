@@ -1,0 +1,55 @@
+name: Capture project demo screenshots
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/capture-project-shots.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Capture live demos
+        run: |
+          mkdir -p assets/project-shots
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const demos = [
+              ['https://energy-data-pipeline-demo.vercel.app', 'energy-pipeline.png'],
+              ['https://smart-grid-monitoring-demo.vercel.app', 'smart-grid.png'],
+              ['https://electricity-threat-demo.vercel.app', 'threat-dashboard.png'],
+              ['https://disco-complaint-agent-demo.vercel.app', 'complaint-agent.png'],
+            ];
+            for (const [url, name] of demos) {
+              const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+              const response = await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
+              if (!response || !response.ok()) throw new Error(`Failed to open ${url}: ${response?.status()}`);
+              await page.screenshot({ path: `assets/project-shots/${name}`, fullPage: true });
+              await page.close();
+            }
+            await browser.close();
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+      - name: Commit screenshots to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/project-shots/*.png
+          if git diff --cached --quiet; then
+            echo "No screenshot changes"
+          else
+            git commit -m "Add live project demo screenshots"
+            git push
+          fi
