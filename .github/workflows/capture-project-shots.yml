@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/capture-project-shots.yml"
+      - "index.html"
 
 permissions:
   contents: write
@@ -50,6 +51,23 @@ jobs:
             await iconPage.setContent('<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#244b3b}svg{display:block;width:100%;height:100%}</style>' + logo);
             await iconPage.screenshot({ path: 'assets/' + name });
           }
+          const mobilePage = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+          const portfolioResponse = await mobilePage.goto('https://kokomma.github.io/', { waitUntil: 'networkidle', timeout: 60000 });
+          if (!portfolioResponse || !portfolioResponse.ok()) throw new Error('Portfolio did not load for responsive checks');
+          for (const width of [320, 390, 768, 1024]) {
+            await mobilePage.setViewportSize({ width, height: 844 });
+            const metrics = await mobilePage.evaluate(() => ({
+              viewport: document.documentElement.clientWidth,
+              page: document.documentElement.scrollWidth,
+              themeButton: !!document.querySelector('#theme-toggle'),
+              portrait: !!document.querySelector('.hero-portrait img'),
+              projectCards: document.querySelectorAll('.project').length,
+            }));
+            console.log(JSON.stringify({ responsiveWidth: width, ...metrics }));
+            if (metrics.page > metrics.viewport + 2) throw new Error('Horizontal overflow at ' + width + 'px: ' + metrics.page + 'px');
+            if (!metrics.themeButton || !metrics.portrait || metrics.projectCards !== 4) throw new Error('A key portfolio element is missing at ' + width + 'px');
+          }
+          await mobilePage.close();
           await browser.close();
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
