@@ -2,7 +2,6 @@
   <title id="title">Emmanuella Samuel monogram</title>
   <rect width="512" height="512" rx="112" fill="#244b3b"/>
   <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#d5d9a4" stroke-opacity=".42" stroke-width="3"/>
-  <path d="M118 138h250v48H176v66h170v47H176v65h196v48H118z" fill="#f5f3ed"/>
-  <path d="M404 157c-27-21-63-31-106-31-76 0-126 37-126 96 0 49 33 76 104 92l37 9c30 7 42 17 42 34 0 21-21 33-57 33-39 0-78-14-106-38l-31 40c34 31 82 48 139 48 82 0 133-36 133-97 0-51-31-78-103-95l-40-9c-29-7-40-16-40-31 0-19 20-31 52-31 32 0 60 8 82 25z" fill="#d5d9a4" opacity=".92" transform="translate(-18 0) scale(.72 1) translate(142 0)"/>
-  <circle cx="388" cy="390" r="18" fill="#d5d9a4"/>
+  <text x="256" y="329" text-anchor="middle" fill="#f5f3ed" font-family="Georgia, 'Times New Roman', serif" font-size="220" letter-spacing="-20">ES</text>
+  <rect x="191" y="376" width="130" height="10" rx="5" fill="#d5d9a4"/>
 </svg>
