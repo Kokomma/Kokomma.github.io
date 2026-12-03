@@ -214,7 +214,16 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       html.motion-ready .reveal { opacity: 1; transform: none; }
     }
-  </style>
+  
+    [data-theme="dark"] .project { background:#26332d; color:#f2f0e7; border-color:#45554b; }
+    [data-theme="dark"] .project:hover { background:#2e3c34; border-color:#aab891; }
+    [data-theme="dark"] .project p { color:#d6dfd5; }
+    [data-theme="dark"] .project-type { color:#c9d4ca; }
+    [data-theme="dark"] .project-source { color:#d9e1d8; }
+    [data-theme="dark"] .venture a { color:#d5d9a4; }
+    [data-theme="dark"] .venture p { color:#c6d0c6; }
+    [data-theme="dark"] .tag { color:#e6ece5; }
+</style>
   <script>
     try {
       const saved = localStorage.getItem("portfolio-theme");
