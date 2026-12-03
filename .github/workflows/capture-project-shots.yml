@@ -31,6 +31,9 @@ jobs:
               ['https://smart-grid-monitoring-demo.vercel.app', 'smart-grid.png'],
               ['https://electricity-threat-demo.vercel.app', 'threat-dashboard.png'],
               ['https://disco-complaint-agent-demo.vercel.app', 'complaint-agent.png'],
+              ['https://mysnagly.vercel.app', 'snagly.png'],
+              ['https://the-clyqa-mvp.vercel.app', 'clyqa.png'],
+              ['https://quantbot-gold.vercel.app', 'quantbot.png'],
             ];
             for (const [url, name] of demos) {
               const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
