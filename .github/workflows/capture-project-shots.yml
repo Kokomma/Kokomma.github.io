@@ -44,8 +44,8 @@ jobs:
           const iconPage = await browser.newPage();
           for (const [size, name] of [[180, 'apple-touch-icon.png'], [192, 'app-icon-192.png'], [512, 'app-icon-512.png']]) {
             await iconPage.setViewportSize({ width: size, height: size });
-            await iconPage.setContent('<style>html,body{margin:0;width:100%;height:100%;overflow:hidden}svg{display:block;width:100%;height:100%}</style>' + logo);
-            await iconPage.locator('svg').screenshot({ path: 'assets/' + name });
+            await iconPage.setContent('<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#244b3b}svg{display:block;width:100%;height:100%}</style>' + logo);
+            await iconPage.screenshot({ path: 'assets/' + name });
           }
           await browser.close();
           })().catch(error => { console.error(error); process.exit(1); });
